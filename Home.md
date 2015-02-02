@@ -10,4 +10,6 @@ Welcome to the OpenPaaS wiki!
     - lxc.network.link = lxcbr0
     + lxc.network.link = br0
 
+`# lxc-checkconfig`
+
 `# lxc-create -n repsitory -t ubuntu`
