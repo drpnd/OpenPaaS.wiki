@@ -23,3 +23,12 @@ Welcome to the OpenPaaS wiki!
 `# lxc-start -n repository -d`
 
 `# lxc-console -n repository`
+
+
+`$ passwd`
+
+`# edit /etc/ssh/sshd_config`
+
+`# service ssh restart`
+
+`# edit /etc/network/interfaces`
