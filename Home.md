@@ -19,3 +19,7 @@ Welcome to the OpenPaaS wiki!
     NAME       STATE    IPV4  IPV6  AUTOSTART  
     -----------------------------------------
     repository STOPPED  -     -     NO       
+
+`# lxc-start -n repository -d`
+
+`# lxc-console -n repository`
