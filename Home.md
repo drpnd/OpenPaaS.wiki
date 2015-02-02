@@ -12,10 +12,10 @@ Welcome to the OpenPaaS wiki!
 
 `# lxc-checkconfig`
 
-`# lxc-create -n repsitory -t ubuntu`
+`# lxc-create -n repository -t ubuntu`
 
 `# lxc-ls --fancy`
 
     NAME       STATE    IPV4  IPV6  AUTOSTART  
     -----------------------------------------
-    repsitory  STOPPED  -     -     NO       
+    repository STOPPED  -     -     NO       
