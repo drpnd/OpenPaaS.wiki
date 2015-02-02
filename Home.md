@@ -18,4 +18,4 @@ Welcome to the OpenPaaS wiki!
 
     NAME       STATE    IPV4  IPV6  AUTOSTART  
     -----------------------------------------
-    repsitory  STOPPED  -     -     NO    `
+    repsitory  STOPPED  -     -     NO       
