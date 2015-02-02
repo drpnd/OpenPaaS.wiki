@@ -32,3 +32,9 @@ Welcome to the OpenPaaS wiki!
 `# service ssh restart`
 
 `# edit /etc/network/interfaces`
+
+
+
+## Repository
+
+`# apt-get install git gitolite`
