@@ -57,7 +57,7 @@ Welcome to the OpenPaaS wiki!
             RW+     =   admin
             R       =   ins
 
-# Make sure that the Passenger or rails server process is launched by www-data
+* Make sure that the Passenger or rails server process is launched by www-data
 Defaults env_keep +="OPLAT_GITOLITE_HOME"
 Defaults env_keep +="OPLAT_GITOLITE_REPOSITORY"
 Defaults env_keep +="OPLAT_GITOLITE_USER"
