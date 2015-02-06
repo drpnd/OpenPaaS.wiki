@@ -58,16 +58,18 @@ Welcome to the OpenPaaS wiki!
             R       =   ins
 
 * Make sure that the Passenger or rails server process is launched by www-data
-Defaults env_keep +="OPLAT_GITOLITE_HOME"
-Defaults env_keep +="OPLAT_GITOLITE_REPOSITORY"
-Defaults env_keep +="OPLAT_GITOLITE_USER"
-Defaults env_keep +="OPLAT_GIT_REPOSITORIES"
-Defaults env_keep +="OPLAT_EXT_DATABASE_HOST"
-Defaults env_keep +="OPLAT_EXT_DATABASE_USER"
-Defaults env_keep +="OPLAT_EXT_DATABASE_PASSWORD"
-www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/create_user.rb
-www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/update_user.rb
-www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/create_repository.rb
+
+    # visudo
+    Defaults env_keep +="OPLAT_GITOLITE_HOME"
+    Defaults env_keep +="OPLAT_GITOLITE_REPOSITORY"
+    Defaults env_keep +="OPLAT_GITOLITE_USER"
+    Defaults env_keep +="OPLAT_GIT_REPOSITORIES"
+    Defaults env_keep +="OPLAT_EXT_DATABASE_HOST"
+    Defaults env_keep +="OPLAT_EXT_DATABASE_USER"
+    Defaults env_keep +="OPLAT_EXT_DATABASE_PASSWORD"
+    www-data  ALL=(ALL:ALL) NOPASSWD: /path/to/repos/oplat/scripts/create_user.rb
+    www-data  ALL=(ALL:ALL) NOPASSWD: /path/to/repos/oplat/scripts/update_user.rb
+    www-data  ALL=(ALL:ALL) NOPASSWD: /path/to/repos/oplat/scripts/create_repository.rb
 
 
 ## Template
