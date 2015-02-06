@@ -38,3 +38,90 @@ Welcome to the OpenPaaS wiki!
 ## Repository
 
 `# apt-get install git gitolite`
+
+    # apt-get install apache2 mysql-server mysql-client libmysqlclient-dev nodejs
+    # apt-get install ruby-passenger libapache2-mod-passenger
+    # apt-get install ruby ruby-dev make zlib1g-dev
+    # gem install rails
+
+
+    # git config --global push.default simple
+    # edit keydir/ins.pub
+    # git add keydir/ins.pub
+
+    # edit conf/gitolite.conf
+    repo    gitolite-admin
+            RW+     =   admin
+    
+    repo    testing
+            RW+     =   admin
+            R       =   ins
+
+# Make sure that the Passenger or rails server process is launched by www-data
+Defaults env_keep +="OPLAT_GITOLITE_HOME"
+Defaults env_keep +="OPLAT_GITOLITE_REPOSITORY"
+Defaults env_keep +="OPLAT_GITOLITE_USER"
+Defaults env_keep +="OPLAT_GIT_REPOSITORIES"
+Defaults env_keep +="OPLAT_EXT_DATABASE_HOST"
+Defaults env_keep +="OPLAT_EXT_DATABASE_USER"
+Defaults env_keep +="OPLAT_EXT_DATABASE_PASSWORD"
+www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/create_user.rb
+www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/update_user.rb
+www-data  ALL=(ALL:ALL) NOPASSWD: /var/www/OpenPaaS/repos/oplat/scripts/create_repository.rb
+
+
+## Template
+
+
+    # lxc-create -n template -t ubuntu
+    # lxc-start -n template -d
+    # lxc-console -n template
+    # useradd -m oplat -s /bin/bash -G sudo
+    # passwd oplat
+    # userdel ubuntu
+    # edit /etc/ssh/sshd_config
+    # service ssh restart
+
+
+`# apt-get install git mysql-client libmysqlclient-dev nodejs`
+
+    # apt-get install ruby ruby-dev make
+    # gem update
+    # gem install rails
+
+
+## HTTP Load Balancer
+
+    # lxc-create -n httplb -t ubuntu
+    # lxc-start -n httplb -d
+    # lxc-console -n httplb
+    # useradd -m oplat -s /bin/bash -G sudo
+    # passwd oplat
+    # userdel ubuntu
+    # edit /etc/ssh/sshd_config
+    # service ssh restart
+
+    # apt-get install nginx
+    # edit /etc/nginx/proxy_params
+    proxy_set_header X-Real-IP $remote_addr;
+    + proxy_set_header X-Real-Port $remote_port;
+
+    # service nginx start
+
+## Database
+    # lxc-create -n db -t ubuntu
+    # lxc-start -n db -d
+    # lxc-console -n db
+    # useradd -m oplat -s /bin/bash -G sudo
+    # passwd oplat
+    # userdel ubuntu
+    # edit /etc/ssh/sshd_config
+    # service ssh restart
+
+    # apt-get install mysql-server
+
+
+
+
+grant all on *.* to oplat@'repository';
+grant grant option on *.* to oplat@'repository';
