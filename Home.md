@@ -59,6 +59,7 @@ Welcome to the OpenPaaS wiki!
 
 * Make sure that the Passenger or rails server process is launched by www-data
 
+
     # visudo
     Defaults env_keep +="OPLAT_GITOLITE_HOME"
     Defaults env_keep +="OPLAT_GITOLITE_REPOSITORY"
