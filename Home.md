@@ -122,8 +122,7 @@ Welcome to the OpenPaaS wiki!
 
     # apt-get install mysql-server
 
+    mysql> grant all on *.* to oplat@'repository';
+    mysql> grant grant option on *.* to oplat@'repository';
 
 
-
-grant all on *.* to oplat@'repository';
-grant grant option on *.* to oplat@'repository';
