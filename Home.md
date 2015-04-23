@@ -10,7 +10,8 @@ Welcome to the OpenPaaS wiki!
 ## Create a new instance (ubuntu)
 `# lxc-create -n <instance-name> -t ubuntu`
 
-The filesystem of the instance is located at /var/lib/lxc/<instance-name>.
+The filesystem of the instance is located at /var/lib/lxc/<instance-name>/rootfs.
+If you prefer to change the (pseudo) hardware configuration of an instance, you can edit /var/lib/lxc/<instance-name>/config.
 
 ## Default network configuration
 If you prefer to use another network (bridge) for your network, you can edit the default configuration of LXC.
@@ -161,5 +162,4 @@ To attach the console of the instance, you can type:
 
     mysql> grant all on *.* to oplat@'repository';
     mysql> grant grant option on *.* to oplat@'repository';
-
 
