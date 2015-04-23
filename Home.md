@@ -1,5 +1,43 @@
 Welcome to the OpenPaaS wiki!
 
+# How to use Linux Container
+
+## Install LXC on Ubuntu
+`# apt-get install lxc lxctl`
+
+`# lxc-ls --fancy`
+
+## Create a new instance (ubuntu)
+`# lxc-create -n <instance-name> -t ubuntu`
+
+The filesystem of the instance is located at /var/lib/lxc/<instance-name>.
+
+## Default network configuration
+If you prefer to use another network (bridge) for your network, you can edit the default configuration of LXC.
+
+`# edit /etc/lxc/default.conf`
+
+    - lxc.network.link = lxcbr0
+    + lxc.network.link = br0
+
+## List all instances
+
+`# lxc-ls --fancy`
+
+    NAME       STATE    IPV4  IPV6  AUTOSTART  
+    -----------------------------------------
+    repository STOPPED  -     -     NO       
+
+## Start/Attach an instance
+To start an instance, you can type:
+`# lxc-start -n <instance-name> -d`
+
+-n option specifies the name of the instance, and -d means the started instance will be detached.
+If you do not specify -d option, Ctrl-C will halt the instance, so -d is recommended to be specified.
+
+To attach the console of the instance, you can type:
+`# lxc-console -n repository`
+
 # Installation
 ## PaaS node
 `# apt-get install lxc lxctl`
